@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>おお</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        .css-selector-demo {
+            margin: 5%;
+        }
+        .el {
+            font-family: "Noto Sans JP", sans-serif;
+            font-size: 64px;
+            font-weight: bold;
+            color: #000000;
+            display: inline-block; 
+        }
+        .topimage{
+            width: 100px;
+            height: 100px;
+            background: url("2025-08-23_175237.png");
+            background-size: 100%;
+            background-repeat: no-repeat;
+        }
+        .topimage-wrapper{
+            width: 100px;
+            height: 100px;
+        }
+        .slidein {
+            opacity: 0;
+            transform: translate(0,0);
+            transition: all 1.0s;
+        }
+        .slidein.slidein-left {
+            transform: translate(-30px,0);
+        }
+        .slidein.slidein-right {
+            transform: translate(30px,0);
+        }
+        .slidein.slidein-up {
+            transform: translate(0,-30px);
+        }
+        .slidein.slidein-bottom {
+            transform: translate(0,30px);
+        }
+        .slidein.scrollin {
+            transform: translate(0, 0) !important;
+            opacity: 1 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="css-selector-demo">
+        <span class="el">ヒカキンが好きな皆さんこんにちわ</span>
+    </div>
+    <div class="css-selector-demo">
+        <div class="topimage-wrapper">
+            <div class="topimage el"></div>
+        </div>
+    </div>
+    
+    <div style="height: 100vh;"></div>
+    
+    <div class="css-selector-demo">
+        <div class="el slidein slidein-right">ヒカキン目回りそう</div>
+    </div>
+    
+    <!-- さらに下にも追加してスクロール確認 -->
+    <div style="height: 100vh;"></div>
+    
+    <div class="css-selector-demo">
+        <div class="el slidein slidein-bottom">可哀想だと思う人いいね👍</div>
+    </div>
+    <div style="height: 100vh;"></div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script>
+        const tl = anime.timeline({
+            easing: "easeInOutCubic",
+            loop:true,
+        });
+
+        tl
+            .add({
+                translateX: 400,  
+                targets: ".topimage-wrapper",
+                duration: 750,
+            }, 0)
+            .add({
+                rotate: 1080,  
+                targets: ".topimage",
+                duration: 750
+            }, 0)
+            .add({
+                translateY: 400,
+                targets: ".topimage-wrapper",
+                duration: 750,
+            }, 750)
+            .add({
+                rotate: 2160,
+                targets: ".topimage",
+                duration: 750,
+            }, 750)
+            .add({
+                translateX: 0,  
+                targets: ".topimage-wrapper",
+                duration: 750,
+            }, 1500)
+            .add({
+                rotate: 3240,  
+                targets: ".topimage",
+                duration: 750,
+            }, 1500)
+            .add({
+                translateY: 0,
+                targets: ".topimage-wrapper",
+                duration: 750
+            }, 2250)
+            .add({
+                rotate: 4320,
+                targets: ".topimage",
+                duration: 750,
+            }, 2250);
+
+        $(window).scroll(function (){
+            $('.slidein').each(function(){
+                var elemPos = $(this).offset().top,
+                scroll = $(window).scrollTop(),
+                windowHeight = $(window).height();
+
+                if (scroll > elemPos - windowHeight + 150){
+                    $(this).addClass('scrollin');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
